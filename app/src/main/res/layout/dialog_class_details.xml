@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/det_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:paddingBottom="8dp"
+            android:text="PRJ301-G1" />
+
+        <TextView
+            android:id="@+id/det_subject"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="PRJ301 - Project" />
+
+        <TextView
+            android:id="@+id/det_semester"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="Semester: FALL2025" />
+
+        <TextView
+            android:id="@+id/det_capacity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="Capacity: 30" />
+
+        <TextView
+            android:id="@+id/det_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="Status: OPEN" />
+
+        <TextView
+            android:id="@+id/det_lecturers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="8dp"
+            android:text="Assigned: Alice Nguyen, Bob Tran" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <Button
+                android:id="@+id/btn_detail_schedule"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Schedule" />
+
+            <Button
+                android:id="@+id/btn_detail_enroll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Enroll" />
+
+            <Button
+                android:id="@+id/btn_detail_assign"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Assign" />
+
+        </LinearLayout>
+
+        <!-- New row with View Students button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="12dp">
+
+            <Button
+                android:id="@+id/btn_detail_view_students"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="View Students" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">FPT_Potal_Academic</string>
+    <string name="title_class_management">Class Sections</string>
+    <string name="hint_search_class">Search by class code or subject</string>
+    <string name="header_code">Mã lớp</string>
+    <string name="header_subject">Môn</string>
+    <string name="header_semester">Học kỳ</string>
+    <string name="header_capacity">Sĩ số</string>
+    <string name="header_action">Hành động</string>
+    <string name="header_status">Trạng thái</string>
+    <string name="empty_classes">Không có lớp học</string>
+    <string name="no_subjects_yet">No subjects available. Add subjects first.</string>
+    <string name="create_class_title">Create Class Section</string>
+    <string name="btn_create">Create</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="err_fill_all">Please fill all fields</string>
+    <string name="msg_class_created">Class created</string>
+    <string name="msg_class_create_failed">Failed to create class (duplicate code in semester or invalid data)</string>
+    <string name="min_capacity_msg">Minimum capacity is %1$d</string>
+    <string name="max_capacity_msg">Maximum capacity is %1$d</string>
+    <string name="open_status">OPEN</string>
+    <string name="delete_class_title">Delete class</string>
+    <string name="delete_class_confirm">Are you sure you want to delete class %1$s?</string>
+    <string name="btn_delete">Delete</string>
+    <string name="msg_deleted">Deleted</string>
+    <string name="msg_cannot_delete">Cannot delete class (has timetable or error)</string>
+    <string name="edit_class_title">Edit Class</string>
+    <string name="btn_save">Save</string>
+    <string name="msg_updated">Updated</string>
+    <string name="msg_update_failed">Failed to update (duplicate code in semester or invalid)</string>
+</resources>

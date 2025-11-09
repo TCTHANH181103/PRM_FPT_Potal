@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <EditText
+            android:id="@+id/et_room"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Room"
+            android:inputType="textCapWords"
+            android:imeOptions="actionNext" />
+
+        <Spinner
+            android:id="@+id/spinner_day"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <EditText
+            android:id="@+id/et_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Start time (e.g., 1 for period 1)"
+            android:inputType="number"
+            android:importantForAutofill="no"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_end"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="End time (inclusive)"
+            android:inputType="number"
+            android:importantForAutofill="no"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_week_start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Week start (optional)"
+            android:inputType="number"
+            android:importantForAutofill="no"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_week_end"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Week end (optional)"
+            android:inputType="number"
+            android:importantForAutofill="no"
+            android:imeOptions="actionNext" />
+
+        <TextView
+            android:id="@+id/tv_date_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chọn ngày đầu tiên của học kỳ:"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp" />
+
+        <Button
+            android:id="@+id/btn_select_start_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Chọn ngày"
+            android:imeOptions="actionDone" />
+
+    </LinearLayout>
+
+</ScrollView>

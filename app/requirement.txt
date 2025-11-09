@@ -1,0 +1,335 @@
+Dưới đây là bản **Software Requirement Specification (SRS) – Rút gọn & tái cấu trúc** cho **FU Academic Portal Mobile App**, chỉ giữ lại các **chức năng cốt lõi** theo yêu cầu của Minh mãi yêu Dương Dương ❤️
+
+---
+
+# **FU ACADEMIC PORTAL**
+
+### **Software Requirement Specification (SRS)**
+
+📍 *Hà Nội, 12/10/2025*
+
+---
+
+## **1. Overall Description**
+
+### **1.1 Introduction**
+
+The **FU Academic Portal Mobile App** is a simplified academic management system for FPT University, focusing on three main user roles — **Student**, **Lecturer**, and **Admin** — to handle the most essential academic operations:
+
+* Students can view their **weekly timetable** and **attendance reports**.
+* Lecturers can **record attendance** for their assigned classes.
+* Admins can **create and manage accounts**, **classes**, **lecturers**, and **student assignments** within the timetable.
+
+This system is optimized for **mobile-first use (Android)** and supports **offline access** via a local SQLite database for timetables and attendance data.
+
+---
+
+### **1.2 System Users and Roles**
+
+| Role         | Description                                                                                                      |
+| ------------ | ---------------------------------------------------------------------------------------------------------------- |
+| **Student**  | Can log in, view personal timetable, and check attendance reports.                                               |
+| **Lecturer** | Can log in and take attendance for their assigned classes.                                                       |
+| **Admin**    | Manages users (students, lecturers), creates classes, assigns students to classes, and sets teaching timetables. |
+
+---
+
+### **1.3 System Context**
+
+The system operates as a standalone mobile application with:
+
+* **SQLite local DB** for offline data storage.
+* **Android services** for login session handling and synchronization.
+* **Firebase Cloud Messaging (optional)** for update notifications.
+
+External actors:
+
+* Students → view timetable & attendance
+* Lecturers → record attendance
+* Admins → manage users, classes, and schedules
+
+---
+
+## **2. Functional Requirements**
+
+### **2.1 Student Features**
+
+#### **UC-STU01 – View Weekly Timetable**
+
+**Description:**
+Student views their weekly class schedule including subject, lecturer, room, and time slot.
+
+**Preconditions:**
+
+* [PRE-01] Student authenticated
+* [PRE-02] Timetable exists for current semester
+
+**Triggers:**
+
+* [TRG-01] Student opens “Timetable” screen
+
+**Post-Conditions:**
+
+* [POC-01] Weekly schedule displayed
+* [POC-02] Supports offline cache
+
+**Main Flow:**
+
+1. Student opens timetable screen
+2. System loads schedule for the current week
+3. Student can change week or tap a class for details
+
+**Business Rules:**
+
+* BR01: Time slots follow university standard
+* BR02: Cancelled classes shown distinctly
+
+**Screen Fields:**
+
+| Field       | Type              | Description                            |
+| ----------- | ----------------- | -------------------------------------- |
+| Week Header | Label/Date Picker | Show week range, change week           |
+| Class Card  | Button            | Subject, room, time, lecturer initials |
+| Legend      | Label             | Cancelled/rescheduled markers          |
+
+---
+
+#### **UC-STU02 – View Attendance Report**
+
+**Description:**
+Student checks attendance statistics by course (present %, excused/absent, late count).
+
+**Preconditions:**
+
+* [PRE-01] Student authenticated
+* [PRE-02] Attendance records available
+
+**Triggers:**
+
+* [TRG-01] Student opens Attendance Report
+
+**Post-Conditions:**
+
+* [POC-01] Display per-course summary and session logs
+
+**Main Flow:**
+
+1. Student opens Attendance Report
+2. System aggregates attendance by subject
+3. Student views details per session
+
+**Business Rules:**
+
+* BR01: 3 Lates = 1 Absence
+* BR02: Minimum attendance requirement shown
+
+**Screen Fields:**
+
+| Field        | Type   | Description                   |
+| ------------ | ------ | ----------------------------- |
+| Course List  | List   | Each course with attendance % |
+| Session Logs | Detail | Per class meeting records     |
+
+---
+
+### **2.2 Lecturer Features**
+
+#### **UC-LEC01 – Take Attendance**
+
+**Description:**
+Lecturer records attendance for each student in an assigned class (Present, Late, Excused, Absent).
+
+**Preconditions:**
+
+* [PRE-01] Lecturer authenticated
+* [PRE-02] Class roster loaded
+* [PRE-03] Session open for attendance
+
+**Triggers:**
+
+* [TRG-01] Lecturer opens “Attendance” for a session
+
+**Post-Conditions:**
+
+* [POC-01] Attendance saved with timestamp and lecturer ID
+* [POC-02] Synced to local and central records
+
+**Main Flow:**
+
+1. Lecturer opens session
+2. System loads student list
+3. Lecturer marks attendance
+4. System saves records and syncs
+
+**Alternative Flow:**
+
+* [AT1] Offline Mode → Cache locally until reconnected
+
+**Business Rules:**
+
+* BR01: Editable same day only
+* BR02: Excused status requires documentation
+
+**Screen Fields:**
+
+| Field        | Type    | Description                 |
+| ------------ | ------- | --------------------------- |
+| Student List | Table   | Name, ID, attendance status |
+| Bulk Actions | Buttons | Mark all present/late       |
+| Save         | Button  | Commit attendance           |
+
+---
+
+### **2.3 Admin Features**
+
+#### **UC-ADM01 – Manage Users (Students & Lecturers)**
+
+**Description:**
+Admin creates and manages student and lecturer accounts with assigned roles.
+
+**Preconditions:**
+
+* [PRE-01] Admin authenticated
+
+**Triggers:**
+
+* [TRG-01] Admin opens User Management
+
+**Post-Conditions:**
+
+* [POC-01] Users added/updated in system
+* [POC-02] Roles assigned correctly
+
+**Main Flow:**
+
+1. Admin views user list
+2. Admin adds/edits/disables user
+3. System validates and saves
+
+**Business Rules:**
+
+* BR01: Email unique
+* BR02: Disabled users lose access immediately
+
+**Screen Fields:**
+
+| Field  | Type     | Description                |
+| ------ | -------- | -------------------------- |
+| Email  | Text     | Unique account ID          |
+| Role   | Dropdown | Student / Lecturer / Admin |
+| Status | Label    | Active / Disabled          |
+
+---
+
+#### **UC-ADM02 – Manage Classes**
+
+**Description:**
+Admin creates classes, assigns lecturers, adds students, and defines schedules.
+
+**Preconditions:**
+
+* [PRE-01] Admin authenticated
+* [PRE-02] Subjects and users exist
+
+**Triggers:**
+
+* [TRG-01] Admin opens Class Management
+
+**Post-Conditions:**
+
+* [POC-01] Class created with roster and timetable
+
+**Main Flow:**
+
+1. Admin creates class section
+2. Assign lecturer
+3. Add students to class
+4. Define time slots and rooms
+5. System validates conflicts and saves
+
+**Business Rules:**
+
+* BR01: Class code unique per semester
+* BR02: No student enrolled twice in same class
+
+**Screen Fields:**
+
+| Field        | Type         | Description                 |
+| ------------ | ------------ | --------------------------- |
+| Class Code   | Text         | Unique per semester         |
+| Subject      | Dropdown     | Select existing subject     |
+| Lecturer     | Dropdown     | Assign responsible lecturer |
+| Student List | Multi-select | Add students                |
+| Time Slots   | Dropdown     | Assign schedule             |
+
+---
+
+#### **UC-ADM03 – Manage Lecturers**
+
+**Description:**
+Admin manages lecturer records, assignments, and class responsibilities.
+
+**Preconditions:**
+
+* [PRE-01] Admin authenticated
+
+**Main Flow:**
+
+1. View list of lecturers
+2. Add new lecturer profile
+3. Assign lecturer to class(es)
+4. Update teaching load or deactivate
+
+**Business Rules:**
+
+* BR01: Lecturer email unique
+* BR02: Lecturer cannot be assigned to overlapping time slots
+
+**Screen Fields:**
+
+| Field            | Type  | Description           |
+| ---------------- | ----- | --------------------- |
+| Lecturer Name    | Text  | Full name             |
+| Email            | Text  | Institutional account |
+| Assigned Classes | List  | Linked sections       |
+| Status           | Label | Active / Inactive     |
+
+---
+
+## **3. Non-Functional Requirements**
+
+| # | Category      | Requirement                                      |
+| - | ------------- | ------------------------------------------------ |
+| 1 | Usability     | Mobile-first, bilingual (EN/VN), simple UI       |
+| 2 | Performance   | Load <2s for timetable/attendance views          |
+| 3 | Security      | Token-based authentication, encrypted local data |
+| 4 | Availability  | Offline cache for timetable and attendance       |
+| 5 | Compatibility | Android 9.0+                                     |
+
+---
+
+## **4. User Authorization Matrix**
+
+| Function / Screen      | Student | Lecturer             | Admin        |
+| ---------------------- | ------- | -------------------- | ------------ |
+| Login / Logout         | ✅       | ✅                    | ✅            |
+| View Timetable         | ✅ (own) | ❌                    | ✅ (all)      |
+| View Attendance Report | ✅ (own) | ❌                    | ✅ (all)      |
+| Take Attendance        | ❌       | ✅ (assigned classes) | ✅ (override) |
+| Manage Users           | ❌       | ❌                    | ✅            |
+| Manage Classes         | ❌       | ❌                    | ✅            |
+| Manage Lecturers       | ❌       | ❌                    | ✅            |
+
+---
+
+## ✅ **Summary**
+
+This trimmed SRS defines only the **core academic functions** required for operational minimalism:
+
+* **Student:** View timetable & attendance.
+* **Lecturer:** Take attendance.
+* **Admin:** Manage accounts, classes, timetables, and lecturer assignments.
+
+All non-essential modules (fees, exams, marks, notifications, analytics, etc.) have been removed for clarity and implementation focus.
+
+---
